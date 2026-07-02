@@ -1,3 +1,4 @@
+#include <math.h>
 #include <stdio.h>
 
 int main() {
@@ -11,7 +12,7 @@ int main() {
 
         getchar(); 
 
-        printf("Enter an operator (+, -, *, /): ");
+        printf("Enter an operator (+, -, *, /, ^): ");
         scanf("%c", &operator);
 
         printf("Enter the second number: ");
@@ -33,6 +34,9 @@ int main() {
                 } else {
                     printf("Error: Division by zero.\n");
                 }
+                break;
+            case '^':
+                printf("Result: %d\n", (int)round(pow(num1, num2)));
                 break;
             default:
                 printf("Error: Invalid operator.\n");
