@@ -2,42 +2,46 @@
 #include <stdio.h>
 
 int main() {
-    int num1;
-    int num2;
+    double num1;
+    double num2;
     char operator;
 
     while (1) {
         printf("Enter the first number: ");
-        scanf("%d", &num1);
-
-        getchar(); 
+        scanf("%lf", &num1);
 
         printf("Enter an operator (+, -, *, /, ^): ");
-        scanf("%c", &operator);
+        scanf(" %c", &operator);
 
         printf("Enter the second number: ");
-        scanf("%d", &num2);
+        scanf("%lf", &num2);
 
         switch (operator) {
             case '+':
-                printf("Result: %d\n", num1 + num2);
+                printf("Result: %.2f\n", num1 + num2);
                 break;
+
             case '-':
-                printf("Result: %d\n", num1 - num2);
+                printf("Result: %.2f\n", num1 - num2);
                 break;
+
             case '*':
-                printf("Result: %d\n", num1 * num2);
+                printf("Result: %.2f\n", num1 * num2);
                 break;
+
             case '/':
-                if (num2 != 0) {
-                    printf("Result: %d\n", num1 / num2);
-                } else {
+                if (num2 == 0) {
                     printf("Error: Division by zero.\n");
                 }
+                else {
+                    printf("Result: %.2f\n", num1 / num2);
+                }
                 break;
+
             case '^':
-                printf("Result: %d\n", (int)round(pow(num1, num2)));
+                printf("Result: %.2f\n", pow(num1, num2));
                 break;
+
             default:
                 printf("Error: Invalid operator.\n");
                 break;
